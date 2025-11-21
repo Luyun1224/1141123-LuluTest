@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>敏捷思維導入教學行政 | Hello World 2025</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --acid-green: #CCFF00;
+            --black: #000000;
+            --white: #FFFFFF;
+            --alert-red: #FF3333;
+            --shadow-offset: 5px;
+            --border-width: 3px;
+            --pill-radius: 50px;
+            --card-radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #F5F5F5;
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center center;
+            color: var(--black);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* --- Header Section --- */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            background: var(--black);
+            color: var(--acid-green);
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            padding: 4px 12px;
+            font-size: 0.9rem;
+            transform: rotate(-2deg);
+            margin-bottom: 15px;
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.8rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin: 0;
+            color: var(--black);
+            letter-spacing: -0.02em;
+        }
+
+        .highlight-bg {
+            background: linear-gradient(180deg, transparent 55%, var(--acid-green) 55%);
+            display: inline;
+            padding: 0 5px;
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            font-weight: 700;
+            color: #555;
+            margin-top: 15px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle span {
+            margin: 0 10px;
+            color: var(--black);
+        }
+
+        /* --- Countdown Timer --- */
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        .countdown-box {
+            background: var(--black);
+            color: var(--acid-green);
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+            min-width: 70px;
+        }
+
+        .countdown-number {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .countdown-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            margin-top: 5px;
+            color: var(--white);
+        }
+
+        /* --- Info Pills & Buttons --- */
+        .info-pills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            margin-bottom: 60px;
+        }
+
+        .info-pill {
+            background: var(--white);
+            border: var(--border-width) solid var(--black);
+            border-radius: var(--pill-radius);
+            padding: 12px 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--black);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+        
+        .calendar-btn {
+            background: var(--acid-green);
+            color: var(--black);
+            border: var(--border-width) solid var(--black);
+            border-radius: var(--pill-radius);
+            padding: 12px 30px;
+            font-weight: 900;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--black);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .calendar-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0 0 var(--black);
+        }
+
+        .info-pill svg, .calendar-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* --- Section Headers --- */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-num {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin: 0;
+        }
+
+        /* --- Cards --- */
+        .card {
+            background: var(--white);
+            border: var(--border-width) solid var(--black);
+            border-radius: var(--card-radius);
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--black);
+            padding: 30px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--acid-green);
+            border-bottom: var(--border-width) solid var(--black);
+        }
+
+        .card-content {
+            padding-top: 10px;
+        }
+
+        .accent-left-border {
+            border-left: 6px solid var(--acid-green);
+            padding-left: 20px;
+            margin-left: 5px;
+        }
+        
+        .card-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* --- Agenda List --- */
+        .agenda-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .agenda-item {
+            display: flex;
+            flex-direction: column;
+            border-bottom: 2px dashed #ccc;
+            padding: 20px 0;
+        }
+
+        .agenda-item:last-child {
+            border-bottom: none;
+        }
+
+        @media (min-width: 600px) {
+            .agenda-item {
+                flex-direction: row;
+                align-items: baseline;
+            }
+        }
+
+        .agenda-time {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            min-width: 140px;
+            font-size: 1.1rem;
+            color: var(--black);
+            background: #eee;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .agenda-content {
+            flex: 1;
+        }
+        
+        @media (min-width: 600px) {
+            .agenda-content {
+                padding-left: 20px;
+            }
+        }
+
+        .agenda-title {
+            font-weight: 900;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .agenda-desc {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        /* --- Form Elements --- */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 900;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .required::after {
+            content: " *";
+            color: #ff4444;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            font-family: 'Noto Sans TC', sans-serif;
+            font-size: 1rem;
+            background: #F9F9F9;
+            border: 2px solid var(--black);
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            background: #fff;
+            box-shadow: 4px 4px 0 0 var(--acid-green);
+            border-color: var(--black);
+        }
+
+        /* Radio Buttons */
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .radio-option {
+            position: relative;
+        }
+
+        .radio-option input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .radio-label {
+            display: inline-block;
+            padding: 10px 25px;
+            border: 2px solid var(--black);
+            background: var(--white);
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .radio-option input:checked + .radio-label {
+            background: var(--black);
+            color: var(--acid-green);
+            box-shadow: 3px 3px 0 0 rgba(0,0,0,0.2);
+            transform: translateY(-2px);
+        }
+        
+        .radio-option input:hover + .radio-label {
+            background: #f0f0f0;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--acid-green);
+            color: var(--black);
+            font-size: 1.4rem;
+            font-weight: 900;
+            padding: 20px;
+            border: var(--border-width) solid var(--black);
+            border-radius: var(--pill-radius);
+            cursor: pointer;
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--black);
+            transition: all 0.1s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0 0 var(--black);
+            filter: brightness(1.05);
+        }
+
+        .submit-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 0 var(--black);
+        }
+        
+        .submit-btn:disabled {
+            background-color: #ccc;
+            color: #666;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        /* --- Footer --- */
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            border-top: 2px solid #ddd;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: var(--white);
+            border: 4px solid var(--black);
+            border-radius: var(--card-radius);
+            padding: 40px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 15px 15px 0 0 var(--acid-green);
+            text-align: center;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <div class="tag-badge">HELLO WORLD 2025</div>
+            <h1>
+                敏捷思維 <span class="highlight-bg">導入教學行政</span>
+            </h1>
+            <div class="subtitle">開發者大會心得分享 <span>×</span> 實務研討會</div>
+
+            <!-- 倒數計時器 -->
+            <div class="countdown-container">
+                <div class="countdown-box">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Mins</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Secs</div>
+                </div>
+            </div>
+
+            <!-- Info Pills + Calendar Button -->
+            <div class="info-pills-container">
+                <div class="info-pill">
+                    <!-- Calendar Icon -->
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    2025.11.30 (日)
+                </div>
+                <div class="info-pill">
+                    <!-- Clock Icon -->
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    14:00 - 17:00
+                </div>
+                <div class="info-pill">
+                    <!-- Map Pin Icon -->
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    第五醫療大樓 5F 552
+                </div>
+                
+                <!-- Google Calendar Link -->
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=敏捷思維導入教學行政&dates=20251130T140000/20251130T170000&details=Hello%20World%202025%20開發者大會心得分享暨實務研討會%0A講者：盧英云%0A內容：敏捷開發應用、QCC與OSCE優化&location=奇美醫院第五醫療大樓5F552會議室&ctz=Asia/Taipei" target="_blank" class="calendar-btn">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                    加入日曆
+                </a>
+            </div>
+        </header>
+
+        <!-- 00 活動目的 -->
+        <section>
+            <div class="section-header">
+                <div class="section-num">00</div>
+                <div class="section-title">活動目的</div>
+            </div>
+            <div class="card">
+                <div class="card-content accent-left-border">
+                    <p class="card-text">
+                        探討如何將「敏捷開發 (Agile)」核心精神應用於教學部的日常行政與專案管理（如 QCC、OSCE 籌備），提升團隊效率與應變能力。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01 活動議程 -->
+        <section>
+            <div class="section-header">
+                <div class="section-num">01</div>
+                <div class="section-title">活動議程</div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <ul class="agenda-list">
+                        <li class="agenda-item">
+                            <div class="agenda-time">14:00 - 14:15</div>
+                            <div class="agenda-content">
+                                <div class="agenda-title">報到與暖身 (Check-in)</div>
+                                <div class="agenda-desc">領取名牌、享用茶點，並透過簡單的破冰遊戲認識跨部門夥伴。</div>
+                            </div>
+                        </li>
+                        <li class="agenda-item">
+                            <div class="agenda-time">14:15 - 15:00</div>
+                            <div class="agenda-content">
+                                <div class="agenda-title">Session 1: 擁抱變化的勇氣</div>
+                                <div class="agenda-desc">從 Hello World 2025 看趨勢。什麼是 Agile？如何解決行政痛點？</div>
+                            </div>
+                        </li>
+                        <li class="agenda-item">
+                            <div class="agenda-time">15:00 - 15:10</div>
+                            <div class="agenda-content">
+                                <div class="agenda-title">中場休息 (Break)</div>
+                            </div>
+                        </li>
+                        <li class="agenda-item">
+                            <div class="agenda-time">15:10 - 16:00</div>
+                            <div class="agenda-content">
+                                <div class="agenda-title">Session 2: 行政實務應用案例</div>
+                                <div class="agenda-desc">利用「視覺化看板」與「迭代」優化 QCC 專案與 OSCE 籌備流程。</div>
+                            </div>
+                        </li>
+                        <li class="agenda-item">
+                            <div class="agenda-time">16:00 - 16:40</div>
+                            <div class="agenda-content">
+                                <div class="agenda-title">Workshop: 敏捷實戰演練</div>
+                                <div class="agenda-desc">分組工作坊：實際演練一次「站立會議」與「回顧會議」。</div>
+                            </div>
+                        </li>
+                        <li class="agenda-item">
+                            <div class="agenda-time">16:40 - 17:00</div>
+                            <div class="agenda-content">
+                                <div class="agenda-title">總結與問答 (Q&A)</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 立即報名 -->
+        <section>
+            <div class="section-header">
+                <div class="section-num">02</div>
+                <div class="section-title">立即報名</div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <form id="registrationForm" onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label for="name" class="required">姓名 / Name</label>
+                            <input type="text" id="name" name="name" required placeholder="請輸入您的姓名">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="required">電子郵件 / Email</label>
+                            <input type="email" id="email" name="email" required placeholder="example@chimei.org.tw">
+                            <p style="font-size: 0.8rem; color: #666; margin-top: 5px;">*報名成功後將寄送確認信至此信箱</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="unit" class="required">單位 / Unit</label>
+                            <input type="text" id="unit" name="unit" required placeholder="請輸入您的服務單位">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="required">職稱 / Job Title</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" name="job" id="job-doc" value="醫師" required>
+                                    <label for="job-doc" class="radio-label">醫師</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" name="job" id="job-nurse" value="護理師">
+                                    <label for="job-nurse" class="radio-label">護理師</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" name="job" id="job-med" value="醫事人員">
+                                    <label for="job-med" class="radio-label">醫事人員</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" name="job" id="job-admin" value="行政人員">
+                                    <label for="job-admin" class="radio-label">行政人員</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" name="job" id="job-other" value="其他">
+                                    <label for="job-other" class="radio-label">其他</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>是否需要茶水點心？</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" name="snack" id="snack-yes" value="是" checked>
+                                    <label for="snack-yes" class="radio-label">是 (Yes)</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" name="snack" id="snack-no" value="否">
+                                    <label for="snack-no" class="radio-label">否 (No)</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="question">會前提問 / Q&A</label>
+                            <p style="font-size: 0.9rem; margin-bottom: 8px; margin-top: 0; color: #555;">您目前在行政工作上遇到的困難？或最想了解關於「敏捷」的哪個部分？</p>
+                            <textarea id="question" name="question" rows="4" placeholder="請在此輸入您的問題..."></textarea>
+                        </div>
+
+                        <button type="submit" id="submitButton" class="submit-btn">確認送出報名</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>主辦單位：奇美醫院教學部 | 聯絡人：盧英云 (分機57425)</p>
+        <p style="opacity: 0.7; font-size: 0.8rem;">© 2025 Hello World DevConf. All rights reserved.</p>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <h2 style="margin: 0 0 20px 0; font-size: 2rem; font-weight: 900;">SUCCESS!</h2>
+            <p style="font-weight: bold; margin: 20px 0; font-size: 1.1rem;">
+                報名已成功送出！<br>
+                確認信已寄至您的信箱。
+            </p>
+            <button onclick="closeModal()" style="background: var(--black); color: var(--white); border: none; padding: 12px 40px; font-weight: bold; cursor: pointer; font-family: 'Space Mono'; font-size: 1rem; border-radius: 50px;">CLOSE</button>
+        </div>
+    </div>
+
+    <!-- Full Modal (額滿用) -->
+    <div id="fullModal" class="modal">
+        <div class="modal-content" style="border-color: red; background: #fff0f0;">
+            <h2 style="margin: 0 0 20px 0; font-size: 2rem; font-weight: 900; color: red;">FULL!</h2>
+            <p style="font-weight: bold; margin: 20px 0; font-size: 1.1rem;">
+                很抱歉，本場次名額已滿 (30人)。<br>
+                請關注下次活動資訊。
+            </p>
+            <button onclick="closeFullModal()" style="background: red; color: white; border: none; padding: 12px 40px; font-weight: bold; cursor: pointer; font-family: 'Space Mono'; font-size: 1rem; border-radius: 50px;">CLOSE</button>
+        </div>
+    </div>
+
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzBhfIFbq7zmSYMnsFYvB0SNbL9OsShi1G7fEAPrTPiL9AkFeLkAwa5gLeaPy9g4GJ2ag/exec';
+
+        // --- 倒數計時邏輯 ---
+        function updateCountdown() {
+            const eventDate = new Date('2025-11-30T14:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            if (distance < 0) {
+                document.querySelector('.countdown-container').innerHTML = "<div class='countdown-box' style='width:100%'>EVENT STARTED</div>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+        }
+
+        // --- Fetch Remaining Spots (後端檢查用) ---
+        function checkRegistrationStatus() {
+            const submitBtn = document.getElementById('submitButton');
+            
+            // 加入時間戳記以避免快取
+            const fetchUrl = SCRIPT_URL + '?t=' + new Date().getTime();
+
+            fetch(fetchUrl, {
+                method: 'GET',
+                mode: 'cors', // 明確指定 CORS
+                redirect: 'follow',
+                credentials: 'omit' 
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok: ' + response.status);
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.result === 'success') {
+                    const remaining = data.remaining;
+                    
+                    // 僅在額滿時變更按鈕狀態，不顯示數字
+                    if (remaining === 0) {
+                        submitBtn.disabled = true;
+                        submitBtn.innerText = "已額滿 / FULL";
+                        submitBtn.style.backgroundColor = "#ccc";
+                        submitBtn.style.cursor = "not-allowed";
+                    }
+                }
+            })
+            .catch(error => {
+                // 靜默失敗：如果預先檢查失敗，不顯示錯誤，讓使用者仍可嘗試送出
+                // 真正的檢查會在送出時由 POST 把關
+                console.log('Pre-check skipped due to network restriction. Submission will still verify capacity.');
+            });
+        }
+
+        // 初始化：啟動倒數與檢查狀態
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // 延遲檢查狀態，避免與頁面載入競爭資源
+        setTimeout(checkRegistrationStatus, 1000);
+
+        // --- 表單送出邏輯 ---
+        function handleRegister(event) {
+            event.preventDefault();
+            const form = document.getElementById('registrationForm');
+            const submitBtn = document.getElementById('submitButton');
+            
+            const originalText = submitBtn.innerText;
+            submitBtn.disabled = true;
+            submitBtn.innerText = "SUBMITTING... / 傳送中";
+
+            const data = new FormData(form);
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: data,
+                mode: 'cors', // 確保 POST 也使用正確的模式
+                redirect: 'follow',
+                credentials: 'omit'
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Response:', data);
+                
+                if (data.result === 'success') {
+                    document.getElementById('successModal').style.display = 'flex';
+                    // 報名成功後再次檢查狀態 (可能因此剛好額滿)
+                    checkRegistrationStatus();
+                } else if (data.message === 'FULL') {
+                    document.getElementById('fullModal').style.display = 'flex';
+                    // 強制更新按鈕為額滿
+                    submitBtn.disabled = true;
+                    submitBtn.innerText = "已額滿 / FULL";
+                    submitBtn.style.backgroundColor = "#ccc";
+                    submitBtn.style.cursor = "not-allowed";
+                } else {
+                    alert('發生未知錯誤，請稍後再試。');
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = originalText;
+                }
+            })
+            .catch(error => {
+                console.error('Error!', error);
+                alert('連線錯誤，請檢查網路或稍後再試。');
+                submitBtn.disabled = false;
+                submitBtn.innerText = originalText;
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+            document.getElementById('registrationForm').reset();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function closeFullModal() {
+            document.getElementById('fullModal').style.display = 'none';
+        }
+        
+        window.onclick = function(event) {
+            const successModal = document.getElementById('successModal');
+            const fullModal = document.getElementById('fullModal');
+            if (event.target == successModal) closeModal();
+            if (event.target == fullModal) closeFullModal();
+        }
+    </script>
+</body>
+</html>
